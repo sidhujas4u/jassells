@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /value
+
+Sitemap: https://www.jassells.ca/sitemap.xml
