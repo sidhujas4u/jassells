@@ -7,7 +7,7 @@ images, cleaned BPH covers, hidden QR, CRM/landing-ready) + SEO head/schema
 injected invisibly. No design change.
 
 ## Included
-- index.html + assets/ (70 project covers, Jas photos, IDX preview)
+- index.html + assets/ (90 project covers, Jas photos, IDX preview)
 - worker.js: apex→www 301; 20 legit old URLs 301 to new sections;
   150 spam URLs 410 Gone; /value?code=… hidden QR routing (code preserved);
   /property/<slug> + /lp/<slug> routing; /admin locked 401 noindex;
@@ -53,3 +53,6 @@ Nameservers cannot be known until zone created in his Cloudflare account
    MLS IDX live in-page, forms/Tawk/WhatsApp, redirects/410 live.
 7. Search Console verify + sitemap submit; agency disables WordPress,
    keeps backup 30 days.
+
+## Project-count rule (Jas, 2026-12-26)
+Whenever projects are added/removed, update the project-count number everywhere in the same deploy: meta/OG/Twitter descriptions, schema, hero/FAQ/gate wording, city-page browse-all links, and sitemap. Visible counts marked `data-project-count` (and stat counters) auto-update from projects.json/PROJECTS.length; static meta/schema cannot, so change those numbers manually to match. Current count: 90.
