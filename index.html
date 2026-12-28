@@ -847,7 +847,7 @@ form .row{grid-template-columns:1fr}
 <div class="stat"><b id="statLeads">0</b><span>Leads This Session</span></div>
 <div class="stat"><b style="font-size:1.35rem;padding-top:.45rem">HubSpot</b><span>Same form · all sources tagged</span></div>
 </div>
-<p class="note">Deploy checklist: add <strong>jassells.ca</strong> to HubSpot's allowed/tracking domains so form submissions land; protect /admin with login; connect property/landing storage to Decap + Worker/KV; swap in the dedicated JasSells.ca HubSpot form and Tawk.to property (one config line each, below); route <strong>/value?code=…</strong> to this page with the code preserved — the valuation section is hidden from normal traffic and only appears when a postcard QR code is scanned; add the free Cloudflare Turnstile site key (validation, honeypot and timing anti-spam are already active on every lead form — Turnstile switches on as soon as its site key is added).</p>
+<p class="note">Deploy checklist: add <strong>jassells.ca</strong> to HubSpot's allowed/tracking domains so form submissions land; protect /admin with login; connect property/landing storage to Decap + Worker/KV; dedicated JasSells.ca HubSpot form and Tawk.to property are swapped in (2026-12-28); route <strong>/value?code=…</strong> to this page with the code preserved — the valuation section is hidden from normal traffic and only appears when a postcard QR code is scanned; add the free Cloudflare Turnstile site key (validation, honeypot and timing anti-spam are already active on every lead form — Turnstile switches on as soon as its site key is added).</p>
 <div class="manual-lead" style="margin-top:1.4rem">
 <h3 style="font-size:1.35rem;margin-bottom:.6rem">Built to go the long way — growth roadmap</h3>
 <p class="sub" style="margin-bottom:.8rem">The structure for the next phases is already in place, so each one switches on without rebuilding the site:</p>
@@ -1056,9 +1056,8 @@ form .row{grid-template-columns:1fr}
    live and when QR / CRM email & call marketing / landing pages switch on.
    Every lead form submits to HubSpot (portal 7505274, region na1), tagged by
    source in the interest field. Custom styling, no HubSpot branding.
-   AT DEPLOY: create the dedicated JasSells.ca HubSpot form, put its ID in
-   hubspotFormId below, and add jassells.ca to HubSpot's allowed/tracking
-   domains so submissions land. Routes are the live URL conventions:
+   Dedicated JasSells.ca HubSpot form (swapped in 2026-12-28); jassells.ca
+   must stay in HubSpot's allowed/tracking domains so submissions land. Routes are the live URL conventions:
    /value?code=… (postcard QR), /property/<slug> (property QR/ads),
    /lp/<slug> (campaign landing pages) — in this draft they work as
    #value/CODE, #property/<slug> and #lp/<slug>. */
@@ -1068,7 +1067,7 @@ window.JASSELL_SITE = {
   phoneIntl: '14164755056',
   email: 'jas.sidhu@century21.ca',
   hubspotPortalId: '7505274',
-  hubspotFormId: '77e7d9a8-8c13-4be3-aa25-67ede8a65fce',
+  hubspotFormId: 'a046c988-55bc-420b-8e5c-730b3dda9e14',
   routes: { value: '/value', property: '/property/', landing: '/lp/' },
   /* Future CRM email/call provider connects here (same lead schema,
      tags and consent fields the CRM below already captures). */
@@ -1518,14 +1517,14 @@ $('qWhats').addEventListener('click',function(){
 });
 })();
 </script>
-<!--Start of Tawk.to Script (swap in the dedicated JasSells.ca Tawk.to property at deploy)-->
+<!--Start of Tawk.to Script (dedicated JasSells.ca Tawk.to property)-->
 <script>
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 Tawk_API.onLoad=function(){try{Tawk_API.setAttributes({'site':'JasSells.ca'},function(){});}catch(e){}};
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
-s1.src='https://embed.tawk.to/69cfb59cd7942e1c3007d3d3/default';
+s1.src='https://embed.tawk.to/6b326c553ec5754440a8c088/1kaufebu5';
 s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s1.id='tawkto-script';
@@ -2047,7 +2046,7 @@ function downloadLp(i){
   'var d=f.phone.value.replace(/\\D/g,"");if(d.length===11&&d.charAt(0)==="1")d=d.slice(1);'+
   'if(d.length!==10||!/^[2-9]/.test(d)||!/^[2-9]/.test(d.slice(3))){st.textContent="Please enter a real 10-digit Canadian phone number.";return}'+
   'if(/@(mailinator|tempmail|guerrillamail|10minutemail|yopmail|throwaway|fakeinbox|sharklasers|getnada|maildrop|dispostable)\\./i.test(f.email.value)){st.textContent="Please use a real email address.";return}'+
-  'fetch("https://api.hsforms.com/submissions/v3/integration/submit/7505274/77e7d9a8-8c13-4be3-aa25-67ede8a65fce",{method:"POST",headers:{"Content-Type":"application/json"},'+
+  'fetch("https://api.hsforms.com/submissions/v3/integration/submit/7505274/a046c988-55bc-420b-8e5c-730b3dda9e14",{method:"POST",headers:{"Content-Type":"application/json"},'+
   'body:JSON.stringify({fields:[{name:"firstname",value:f.name.value},{name:"email",value:f.email.value},{name:"mobilephone",value:f.phone.value},'+
   '{name:"interest",value:"Landing Page — JasSells.ca — '+esc(headline).replace(/"/g,'')+' — City: "+f.city.value+" · Home type: "+f.homeType.value+" · Budget: "+f.budget.value}],context:{pageName:"JasSells.ca Landing Page"}})})'+
   '.then(function(r){if(!r.ok)throw 0;st.textContent="Registered — Jas will be in touch shortly.";f.reset();})'+
