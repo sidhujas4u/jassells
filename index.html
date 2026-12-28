@@ -108,7 +108,7 @@ section h2{font-size:clamp(2rem,4.4vw,3rem);margin:.4rem 0 .8rem}
 .toggle button.on{background:var(--obsidian);color:var(--gold)}
 .slide{position:relative;background:var(--obsidian);color:#fff;min-height:520px;display:flex;align-items:flex-end;overflow:hidden}
 .slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94}
-.slide .shade{position:absolute;inset:0;background:linear-gradient(75deg,rgba(10,10,10,.88),rgba(10,10,10,.45) 55%,transparent)}
+.slide{cursor:pointer}.slide .shade{pointer-events:none;position:absolute;inset:0;background:linear-gradient(75deg,rgba(10,10,10,.88),rgba(10,10,10,.45) 55%,transparent)}
 .slide .info{position:relative;padding:2.4rem;max-width:36rem}
 .slide h3{font-size:clamp(2rem,4.5vw,3.2rem);color:#fff}
 .slide .p-price{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--gold)}
@@ -218,6 +218,7 @@ footer a{color:var(--gold)}
 .mls-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
 .mls-tabs button{min-height:48px;padding:.65rem 1.4rem;border:1px solid var(--gold);background:transparent;color:#eee7d2;font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;cursor:pointer}
 .mls-tabs button.on{background:var(--gold);color:#141310}
+.mls-status{display:none;background:var(--gold);color:#141310;font-weight:600;padding:.8rem 1rem;margin:0 0 1rem}.mls-status.show{display:block}.mls-frame.flash{outline:4px solid var(--gold);outline-offset:3px}.mls-card.flash{outline:3px solid var(--gold);outline-offset:3px}
 .mls-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.4rem}
 .mls-chips button{border:1px solid #4a4638;background:#1c1b17;color:#d8d0b8;border-radius:99px;padding:.45rem 1rem;font:inherit;font-size:.85rem;cursor:pointer}
 .mls-chips button:hover{border-color:var(--gold);color:var(--gold)}
@@ -629,6 +630,7 @@ form .row{grid-template-columns:1fr}
 <button type="button" data-mls-tab="Commercial">Commercial</button>
 <button type="button" data-mls-tab="Sold Prices">Sold Prices</button>
 </div>
+<div class="mls-status" id="mlsStatus" role="status" aria-live="polite"></div>
 <div class="mls-chips" aria-label="Popular searches">
 <button type="button" data-mls-chip="Under $700k">Under $700k</button>
 <button type="button" data-mls-chip="Price drops">Price drops</button>
@@ -1318,7 +1320,7 @@ function renderSlide(){
   var revealed = unlocked || p.hideName===false;
   slide.innerHTML='<img class="bg" style="cursor:pointer" onclick="openProject('+idx+')" src="'+p.img+'" alt="'+esc(p.type)+' project in '+esc(p.city)+'"><div class="shade"></div>'+
   '<div class="counter">'+(idx+1)+' / '+filtered.length+'</div>'+
-  '<div class="info"><span class="lock-badge">'+(revealed?'VIP Access':'Click image for full details')+'</span><p class="eyebrow" style="color:var(--gold)">'+esc(p.city)+' · '+esc(p.type)+(revealed&&p.builder?' · '+esc(p.builder):'')+'</p>'+
+  '<div class="info" onclick="openProject('+idx+')"><span class="lock-badge">'+(revealed?'VIP Access':'Click image for full details')+'</span><p class="eyebrow" style="color:var(--gold)">'+esc(p.city)+' · '+esc(p.type)+(revealed&&p.builder?' · '+esc(p.builder):'')+'</p>'+
   '<h3>'+esc(revealed?p.name:(p.type+' in '+p.city))+'</h3><div class="p-price">'+esc(p.price)+'</div>'+
   (revealed?'<p>'+esc((p.highlights||[]).slice(0,3).join(' · '))+'</p>':'<p>Click the image and register once for the project name, builder, floor plans, deposit structure and incentives.</p>')+
   '</div>'+
@@ -2391,5 +2393,41 @@ rebuildFilters();renderPropList();renderLpList();renderCRM();stats();
 })();
 </script>
 
+<script>
+(function(){
+ var status=document.getElementById('mlsStatus'), want=document.getElementById('mlWant');
+ function setWant(v){if(want){for(var i=0;i<want.options.length;i++){if(want.options[i].text===v)want.selectedIndex=i;}}}
+ function flash(el){if(!el)return;el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1800);}
+ function show(msg,target){if(status){status.textContent=msg;status.classList.add('show');}
+   var el=document.getElementById(target); flash(el);
+   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+ var msgs={
+  'Buy':'Showing live MLS search below — set Location, Price and Beds in the search to see homes for sale. Want alerts? Fill the form under the search.',
+  'Rent':'Rentals: in the live MLS search below, choose Rent/Lease in the search filters. Or tell Jas your budget below and he will send rental matches.',
+  'Commercial':'Commercial: in the live MLS search below, choose Commercial in the search section to see commercial listings.',
+  'Sold Prices':'Sold prices: tell Jas the area below and he will share sold prices where permitted.'};
+ document.querySelectorAll('[data-mls-tab]').forEach(function(b){b.addEventListener('click',function(){
+   document.querySelectorAll('[data-mls-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+   var t=b.dataset.mlsTab;
+   if(t==='Sold Prices'){setWant('Sold prices');show(msgs[t],'mlsAlerts');}
+   else{setWant('New-listing alerts');if(t==='Commercial'){var bd=document.getElementById('mlBudget');if(bd)bd.value='Commercial';};show(msgs[t],'mlsFrame');}
+ });});
+ document.querySelectorAll('[data-mls-chip]').forEach(function(b){b.addEventListener('click',function(){
+   setWant('New-listing alerts');var c=document.getElementById('mlCity');if(c)c.value=b.dataset.mlsChip;
+   show('Popular search selected: '+b.dataset.mlsChip+' — add your name and mobile below and Jas will send matching listings.','mlsAlerts');
+ });});
+ var form=document.getElementById('mlsLeadForm');
+ if(form&&window.armAntiSpam)window.armAntiSpam(form);
+ if(form)form.addEventListener('submit',function(e){e.preventDefault();
+   var v=function(id){return document.getElementById(id).value.trim();};
+   var err=window.validateLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail')},form);
+   if(err){window.setStatus('mlsLeadStatus','err',err);return;}
+   window.setStatus('mlsLeadStatus','ok','Sending…');
+   window.sendLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail'),city:v('mlCity'),source:'MLS Alerts/Sold',interest:'MLS — '+v('mlWant')+' | Budget: '+v('mlBudget')+' | Area: '+v('mlCity')})
+   .then(function(){window.setStatus('mlsLeadStatus','ok','Done — Jas will set up your alerts and sold-price updates. Want it faster? WhatsApp 416-475-5056.');form.reset();})
+   .catch(function(){window.setStatus('mlsLeadStatus','err','Could not send just now — please WhatsApp Jas at 416-475-5056.');});
+ });
+})();
+</script>
 </body>
 </html>
