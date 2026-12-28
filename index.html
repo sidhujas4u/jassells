@@ -214,6 +214,22 @@ footer a{color:var(--gold)}
 .mls-fallback .veil .serif{font-size:clamp(1.6rem,3.5vw,2.3rem);color:#fff}
 .mls-note{margin-top:1.1rem;color:#b7ae94;font-size:.9rem;max-width:52rem}
 @media(max-width:860px){.mls-frame iframe{height:640px}.mls-fallback .veil{position:static;background:var(--obsidian2)}}
+
+.mls-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.mls-tabs button{min-height:48px;padding:.65rem 1.4rem;border:1px solid var(--gold);background:transparent;color:#eee7d2;font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;cursor:pointer}
+.mls-tabs button.on{background:var(--gold);color:#141310}
+.mls-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.4rem}
+.mls-chips button{border:1px solid #4a4638;background:#1c1b17;color:#d8d0b8;border-radius:99px;padding:.45rem 1rem;font:inherit;font-size:.85rem;cursor:pointer}
+.mls-chips button:hover{border-color:var(--gold);color:var(--gold)}
+.mls-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;margin-top:1.6rem}
+.mls-card{background:#1c1b17;border:1px solid #38352b;border-top:3px solid var(--gold);padding:1.6rem}
+.mls-card h3{color:#fff;font-size:1.45rem;margin-bottom:.4rem}
+.mls-card p{color:#b7ae94;font-size:.93rem;margin-bottom:1rem}
+.mls-card label{color:#b7ae94}
+.mls-card input,.mls-card select{background:#141310;border:1px solid #4a4638;color:#f2ecdc;width:100%;padding:.7rem .8rem;font:inherit;margin:.25rem 0 .8rem}
+.mls-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.mls-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+@media(max-width:860px){.mls-grid,.mls-row{grid-template-columns:1fr}}
 .calc-sec{background:var(--cream)}
 .calc-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:0}
 .calc-tabs button{min-height:48px;padding:.65rem 1.3rem;border:1px solid var(--obsidian);background:#fff;font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;cursor:pointer}
@@ -605,11 +621,26 @@ form .row{grid-template-columns:1fr}
 
 
 <section class="mls-sec" id="mls"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">MLS® Search</p><h2>Search MLS <em>Listings</em></h2>
-<p>Live TRREB MLS® listings across Toronto and the GTA — the same search portal from JasSells.ca, right here. Filter by city, price, home type and bedrooms, view photos and details, then send me the MLS® number and I'll book your showing.</p></div>
+<div class="sec-head"><p class="eyebrow">MLS® Search</p><h2>Search MLS <em>like an insider</em></h2>
+<p>Live TRREB MLS® listings across Toronto and the GTA. Search below, get new-listing alerts on WhatsApp, unlock sold prices, and book a tour with Jas — all in one place.</p></div>
+<div class="mls-tabs" role="tablist" aria-label="MLS search type">
+<button type="button" class="on" data-mls-tab="Buy">Buy</button>
+<button type="button" data-mls-tab="Rent">Rent</button>
+<button type="button" data-mls-tab="Commercial">Commercial</button>
+<button type="button" data-mls-tab="Sold Prices">Sold Prices</button>
+</div>
+<div class="mls-chips" aria-label="Popular searches">
+<button type="button" data-mls-chip="Under $700k">Under $700k</button>
+<button type="button" data-mls-chip="Price drops">Price drops</button>
+<button type="button" data-mls-chip="Open houses">Open houses</button>
+<button type="button" data-mls-chip="Power of sale">Power of sale</button>
+<button type="button" data-mls-chip="Detached under $1M">Detached under $1M</button>
+<button type="button" data-mls-chip="Commercial / industrial">Commercial / industrial</button>
+</div>
 <div class="mls-btns">
 <a class="btn" data-mls-open href="https://www.jassells.ca/search-listing/" target="_blank" rel="noopener">Open Live MLS Search ↗</a>
-<a class="btn ghost" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20please%20send%20me%20MLS%20listings%20matching%20my%20budget" target="_blank" rel="noopener">WhatsApp Me Matches</a>
+<a class="btn ghost" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20I%20found%20a%20home%20on%20MLS%20and%20want%20to%20book%20a%20tour" target="_blank" rel="noopener">Book a Tour on WhatsApp</a>
+<a class="btn ghost" href="#calculators">Mortgage Calculator</a>
 <a class="btn ghost" href="tel:+14164755056">Call 416-475-5056</a>
 </div>
 <div class="mls-frame" id="mlsFrame">
@@ -617,7 +648,7 @@ form .row{grid-template-columns:1fr}
 <img src="assets/idx-preview.jpg" alt="Preview of the TRREB MLS search portal: filters for location, price, type and bedrooms beside a map of Toronto and the GTA">
 <div class="veil">
 <p class="serif">Live MLS® search, powered by TRREB</p>
-<p>This is the exact search portal from JasSells.ca. On jassells.ca this search loads live inside this page automatically — no extra tap needed. Until the switch, tap below to open the live search.</p>
+<p>On jassells.ca this search loads live inside this page automatically. Use the filters inside the search for city, price, beds and type — choose <strong>Commercial</strong> there for commercial listings.</p>
 <div class="mls-btns" style="margin:0;justify-content:center">
 <a class="btn" data-mls-open href="https://www.jassells.ca/search-listing/" target="_blank" rel="noopener">Open the Live MLS Search ↗</a>
 <button class="btn ghost" type="button" id="mlsLoadHere">Load Search Here</button>
@@ -625,7 +656,40 @@ form .row{grid-template-columns:1fr}
 </div>
 </div>
 </div>
-<p class="mls-note">Found a home you like? Send Jas the MLS® number on WhatsApp at 416-475-5056 for full details, sold history and a showing. MLS® listing data is provided for consumers' personal, non-commercial use; not intended to solicit buyers or sellers under written contract.</p>
+<div class="mls-grid">
+<div class="mls-card" id="mlsAlerts">
+<h3>New-listing alerts + sold prices</h3>
+<p>Tell Jas what you're hunting for. Get matching new listings and price drops on WhatsApp, plus sold-price history for homes you're watching — free, no obligation.</p>
+<form id="mlsLeadForm" novalidate>
+<div class="mls-row">
+<div><label for="mlName">Name</label><input id="mlName" name="name" autocomplete="name" required></div>
+<div><label for="mlPhone">Mobile / WhatsApp</label><input id="mlPhone" name="phone" autocomplete="tel" required></div>
+</div>
+<div class="mls-row">
+<div><label for="mlEmail">Email</label><input id="mlEmail" name="email" type="email" autocomplete="email" required></div>
+<div><label for="mlCity">City / area</label><input id="mlCity" name="city" placeholder="e.g. Brampton, Milton" required></div>
+</div>
+<div class="mls-row">
+<div><label for="mlWant">I want</label><select id="mlWant"><option>New-listing alerts</option><option>Sold prices</option><option>Both alerts + sold prices</option><option>Book a tour</option></select></div>
+<div><label for="mlBudget">Budget</label><select id="mlBudget"><option>Under $600k</option><option>$600k–$800k</option><option>$800k–$1M</option><option>$1M–$1.5M</option><option>$1.5M+</option><option>Commercial</option></select></div>
+</div>
+<input type="text" name="company" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<div class="mls-actions"><button class="btn" type="submit">Send My Alerts</button>
+<a class="btn ghost" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20please%20set%20up%20MLS%20alerts%20for%20me" target="_blank" rel="noopener">WhatsApp Instead</a></div>
+<div class="form-status" id="mlsLeadStatus" role="status"></div>
+</form>
+</div>
+<div class="mls-card">
+<h3>Tour it with Jas</h3>
+<p>Found a home you like? Send Jas the MLS® number or address on WhatsApp for full details, sold history, monthly-payment estimate and a showing — usually same day.</p>
+<div class="mls-actions">
+<a class="btn" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20please%20book%20a%20tour%20for%20this%20MLS%20listing%3A%20" target="_blank" rel="noopener">WhatsApp Jas to Book</a>
+<a class="btn ghost" href="#calculators">Check Monthly Payment</a>
+</div>
+<p style="margin-top:1rem">Payment figures are rough estimates only — confirm with a licensed mortgage professional before you buy.</p>
+</div>
+</div>
+<p class="mls-note">MLS® listing data is provided for consumers' personal, non-commercial use; not intended to solicit buyers or sellers under written contract. Sold-price details are shared by Jas on request where permitted.</p>
 </div></section>
 
 <section id="landingPage" hidden style="padding:2.2rem 0;background:var(--cream)"><div class="wrap"><div id="landingPageBody"></div></div></section>
@@ -2051,7 +2115,33 @@ function downloadLp(i){
   'body:JSON.stringify({fields:[{name:"firstname",value:f.name.value},{name:"email",value:f.email.value},{name:"mobilephone",value:f.phone.value},{name:"city",value:f.city.value||"Not specified"},'+
   '{name:"interest",value:"Landing Page — JasSells.ca — '+esc(headline).replace(/"/g,'')+' — City: "+f.city.value+" · Home type: "+f.homeType.value+" · Budget: "+f.budget.value}],context:{pageName:"JasSells.ca Landing Page"}})})'+
   '.then(function(r){if(!r.ok)throw 0;st.textContent="Registered — Jas will be in touch shortly.";f.reset();})'+
-  '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});</scr'+'ipt></body></html>';
+  '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});</scr'+'ipt>
+<script>
+(function(){
+ var want=document.getElementById('mlWant'), form=document.getElementById('mlsLeadForm');
+ if(form&&window.armAntiSpam)window.armAntiSpam(form);
+ function setWant(v){if(want){for(var i=0;i<want.options.length;i++){if(want.options[i].text===v)want.selectedIndex=i;}}}
+ document.querySelectorAll('[data-mls-tab]').forEach(function(b){b.addEventListener('click',function(){
+   document.querySelectorAll('[data-mls-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+   if(b.dataset.mlsTab==='Sold Prices'){setWant('Sold prices');document.getElementById('mlsAlerts').scrollIntoView({behavior:'smooth'});}
+   else{document.getElementById('mlsFrame').scrollIntoView({behavior:'smooth'});}
+ });});
+ document.querySelectorAll('[data-mls-chip]').forEach(function(b){b.addEventListener('click',function(){
+   setWant('New-listing alerts');var c=document.getElementById('mlCity');if(c&&!c.value)c.value=b.dataset.mlsChip;
+   document.getElementById('mlsAlerts').scrollIntoView({behavior:'smooth'});
+ });});
+ if(form)form.addEventListener('submit',function(e){e.preventDefault();
+   var v=function(id){return document.getElementById(id).value.trim();};
+   var err=window.validateLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail')},form);
+   if(err){window.setStatus('mlsLeadStatus','err',err);return;}
+   window.setStatus('mlsLeadStatus','ok','Sending…');
+   window.sendLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail'),city:v('mlCity'),source:'MLS Alerts/Sold',interest:'MLS — '+v('mlWant')+' | Budget: '+v('mlBudget')+' | Area: '+v('mlCity')})
+   .then(function(){window.setStatus('mlsLeadStatus','ok','Done — Jas will set up your alerts and sold-price updates. Want it faster? WhatsApp 416-475-5056.');form.reset();})
+   .catch(function(){window.setStatus('mlsLeadStatus','err','Could not send just now — please WhatsApp Jas at 416-475-5056.');});
+ });
+})();
+</script>
+</body></html>';
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download='landing-'+headline.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'.html';
