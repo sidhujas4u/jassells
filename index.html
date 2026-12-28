@@ -379,6 +379,42 @@ form .row{grid-template-columns:1fr}
 .toggle{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Mobile horizontal-overflow guard (2026-12-28): page must never exceed viewport.
+   Root causes: grid 1fr tracks = minmax(auto,1fr) refuse to shrink below content
+   min-content; modal sheet is a flex item with min-width:auto; long labels/buttons.
+   Overflow widened layout viewport, pushing fixed social rail/chat offscreen and
+   clipping WhatsApp. Constrain everything to viewport width. */
+html,body{width:100%;max-width:100vw;overflow-x:hidden;overflow-x:clip}
+body{position:relative}
+img,iframe,video,svg,canvas{max-width:100%}
+.wrap{width:100%;max-width:min(1180px,100vw)}
+section,header,footer,.hero,.strip,.city-carousel{max-width:100vw}
+div,section,article,aside,figure,form,fieldset,header,footer,nav,main{min-width:0}
+input,select,textarea,button{max-width:100%;min-width:0}
+.btn,.mls-tabs button,.calc-tabs button,.admin-tabs button,.toggle button{white-space:normal;text-align:center;overflow-wrap:anywhere}
+h1,h2,h3,p,a,span,label,li,figcaption,small{overflow-wrap:break-word}
+.brand{min-width:0}.brand-text{min-width:0}.brand small{overflow-wrap:anywhere}
+.controls select{max-width:100%}
+.modal{width:100vw;max-width:100vw;overflow-x:hidden}
+.sheet{flex:0 1 auto;min-width:0;width:calc(100vw - 2rem);max-width:min(520px,calc(100vw - 2rem))}
+.sheet.wide{width:calc(100vw - 2rem);max-width:min(680px,calc(100vw - 2rem))}
+.float-social{right:.65rem;max-width:calc(100vw - 1.3rem)}
+.float-wa{left:.65rem;max-width:calc(100vw - 1.3rem)}
+/* Tawk injects its own fixed iframe/bubble; keep greeting inside viewport */
+iframe[title*="chat" i],iframe[src*="tawk.to"]{max-width:calc(100vw - 12px)!important}
+@media(max-width:860px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .hero .wrap,.about,.listing,.contact,.comm-grid,.svc,.grid,.posts,.mls-grid,.mls-row,.eval-grid,.lp-body,.calc-panel.on,.calc-ask,.calc-ask form .row,form .row,.gate-row,.lead-controls,.admin-form,.pc-row{grid-template-columns:minmax(0,1fr)}
+ .promises,.facts,.pc-steps,.stat-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ footer .cols{grid-template-columns:minmax(0,1fr)}
+ .modal{padding:.6rem}
+ .sheet,.sheet.wide{width:calc(100vw - 1.2rem);max-width:calc(100vw - 1.2rem)}
+ .float-social{right:.65rem;bottom:5.5rem}
+ .float-wa{left:.65rem;bottom:1rem}
+ .slide .info{max-width:100%}
+ .controls{max-width:100%}.controls select{flex:1 1 140px}
+}
 </style>
 </head>
 <body>
@@ -1335,6 +1371,7 @@ function renderGrid(){
   }).join('')||'<p>No projects match those filters.</p>';
 }
 function move(d){idx+=d;renderSlide()}
+slide.addEventListener('click',function(e){if(e.target.closest('.arrows'))return;if(e.target===slide||e.target.classList.contains('shade')||e.target.classList.contains('counter'))openProject(idx)});
 function applyFilters(){
   var c=document.getElementById('fCity').value,t=document.getElementById('fType').value;
   filtered=PROJECTS.filter(function(p){return(!c||p.city===c)&&(!t||p.type===t)});
@@ -2117,33 +2154,8 @@ function downloadLp(i){
   'body:JSON.stringify({fields:[{name:"firstname",value:f.name.value},{name:"email",value:f.email.value},{name:"mobilephone",value:f.phone.value},{name:"city",value:f.city.value||"Not specified"},'+
   '{name:"interest",value:"Landing Page — JasSells.ca — '+esc(headline).replace(/"/g,'')+' — City: "+f.city.value+" · Home type: "+f.homeType.value+" · Budget: "+f.budget.value}],context:{pageName:"JasSells.ca Landing Page"}})})'+
   '.then(function(r){if(!r.ok)throw 0;st.textContent="Registered — Jas will be in touch shortly.";f.reset();})'+
-  '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});</scr'+'ipt>
-<script>
-(function(){
- var want=document.getElementById('mlWant'), form=document.getElementById('mlsLeadForm');
- if(form&&window.armAntiSpam)window.armAntiSpam(form);
- function setWant(v){if(want){for(var i=0;i<want.options.length;i++){if(want.options[i].text===v)want.selectedIndex=i;}}}
- document.querySelectorAll('[data-mls-tab]').forEach(function(b){b.addEventListener('click',function(){
-   document.querySelectorAll('[data-mls-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-   if(b.dataset.mlsTab==='Sold Prices'){setWant('Sold prices');document.getElementById('mlsAlerts').scrollIntoView({behavior:'smooth'});}
-   else{document.getElementById('mlsFrame').scrollIntoView({behavior:'smooth'});}
- });});
- document.querySelectorAll('[data-mls-chip]').forEach(function(b){b.addEventListener('click',function(){
-   setWant('New-listing alerts');var c=document.getElementById('mlCity');if(c&&!c.value)c.value=b.dataset.mlsChip;
-   document.getElementById('mlsAlerts').scrollIntoView({behavior:'smooth'});
- });});
- if(form)form.addEventListener('submit',function(e){e.preventDefault();
-   var v=function(id){return document.getElementById(id).value.trim();};
-   var err=window.validateLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail')},form);
-   if(err){window.setStatus('mlsLeadStatus','err',err);return;}
-   window.setStatus('mlsLeadStatus','ok','Sending…');
-   window.sendLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail'),city:v('mlCity'),source:'MLS Alerts/Sold',interest:'MLS — '+v('mlWant')+' | Budget: '+v('mlBudget')+' | Area: '+v('mlCity')})
-   .then(function(){window.setStatus('mlsLeadStatus','ok','Done — Jas will set up your alerts and sold-price updates. Want it faster? WhatsApp 416-475-5056.');form.reset();})
-   .catch(function(){window.setStatus('mlsLeadStatus','err','Could not send just now — please WhatsApp Jas at 416-475-5056.');});
- });
-})();
-</script>
-</body></html>';
+  '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});'+'</scr'+'ipt>'+
+'</body></html>';
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download='landing-'+headline.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'.html';
@@ -2390,6 +2402,31 @@ $('backupImport').addEventListener('change',function(e){
 
 /* init */
 rebuildFilters();renderPropList();renderLpList();renderCRM();stats();
+})();
+</script>
+<script>
+(function(){
+ var want=document.getElementById('mlWant'), form=document.getElementById('mlsLeadForm');
+ if(form&&window.armAntiSpam)window.armAntiSpam(form);
+ function setWant(v){if(want){for(var i=0;i<want.options.length;i++){if(want.options[i].text===v)want.selectedIndex=i;}}}
+ document.querySelectorAll('[data-mls-tab]').forEach(function(b){b.addEventListener('click',function(){
+   document.querySelectorAll('[data-mls-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+   if(b.dataset.mlsTab==='Sold Prices'){setWant('Sold prices');document.getElementById('mlsAlerts').scrollIntoView({behavior:'smooth'});}
+   else{document.getElementById('mlsFrame').scrollIntoView({behavior:'smooth'});}
+ });});
+ document.querySelectorAll('[data-mls-chip]').forEach(function(b){b.addEventListener('click',function(){
+   setWant('New-listing alerts');var c=document.getElementById('mlCity');if(c&&!c.value)c.value=b.dataset.mlsChip;
+   document.getElementById('mlsAlerts').scrollIntoView({behavior:'smooth'});
+ });});
+ if(form)form.addEventListener('submit',function(e){e.preventDefault();
+   var v=function(id){return document.getElementById(id).value.trim();};
+   var err=window.validateLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail')},form);
+   if(err){window.setStatus('mlsLeadStatus','err',err);return;}
+   window.setStatus('mlsLeadStatus','ok','Sending…');
+   window.sendLead({name:v('mlName'),phone:v('mlPhone'),email:v('mlEmail'),city:v('mlCity'),source:'MLS Alerts/Sold',interest:'MLS — '+v('mlWant')+' | Budget: '+v('mlBudget')+' | Area: '+v('mlCity')})
+   .then(function(){window.setStatus('mlsLeadStatus','ok','Done — Jas will set up your alerts and sold-price updates. Want it faster? WhatsApp 416-475-5056.');form.reset();})
+   .catch(function(){window.setStatus('mlsLeadStatus','err','Could not send just now — please WhatsApp Jas at 416-475-5056.');});
+ });
 })();
 </script>
 
