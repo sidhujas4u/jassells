@@ -20,11 +20,11 @@ injected invisibly. No design change.
   Decap/GitHub admin + Worker/KV CRM storage = post-launch step, not live yet.
 
 ## ⚠️ Flags before/at launch (browser/Jas steps, generic agent cannot)
-1. HubSpot: draft still uses BPH form 77e7d9a8… portal 7505274 tagged by
-   source. Own jassells form recommended (brands separate) + add jassells.ca
-   + www to HubSpot Tracking → Additional site domains, TEST lead verify.
-2. Tawk: draft still BPH property 69cfb59c…. Create own "Jas Sidhu /
-   JasSells.ca" Tawk property + pre-chat questions, swap embed (1 line).
+1. HubSpot: DONE 2026-12-28 — dedicated JasSells form
+   a046c988-55bc-420b-8e5c-730b3dda9e14, portal 7505274, tagged by source.
+   Keep jassells.ca + www in HubSpot Tracking → Additional site domains.
+2. Tawk: DONE 2026-12-28 — dedicated JasSells property
+   6b326c553ec5754440a8c088/1kaufebu5 with pre-chat questions.
 3. Turnstile: add jassells.ca hostname to existing widget, site key in
    config, secret via Worker secret only; then enable verify URL.
 4. TikTok exact @handle to replace search link.
