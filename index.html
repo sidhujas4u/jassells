@@ -1211,6 +1211,7 @@ window.sendLead = function(lead){
       {name:'firstname', value: lead.name || ''},
       {name:'email', value: lead.email || ''},
       {name:'mobilephone', value: lead.phone || ''},
+      {name:'city', value: lead.city || lead.address || 'Not specified'},
       {name:'interest', value: String(lead.interest || lead.source || '').slice(0,1000)}
     ],
     context: {pageName: 'JasSells.ca — ' + (lead.source || 'Lead')}
@@ -2047,7 +2048,7 @@ function downloadLp(i){
   'if(d.length!==10||!/^[2-9]/.test(d)||!/^[2-9]/.test(d.slice(3))){st.textContent="Please enter a real 10-digit Canadian phone number.";return}'+
   'if(/@(mailinator|tempmail|guerrillamail|10minutemail|yopmail|throwaway|fakeinbox|sharklasers|getnada|maildrop|dispostable)\\./i.test(f.email.value)){st.textContent="Please use a real email address.";return}'+
   'fetch("https://api.hsforms.com/submissions/v3/integration/submit/7505274/a046c988-55bc-420b-8e5c-730b3dda9e14",{method:"POST",headers:{"Content-Type":"application/json"},'+
-  'body:JSON.stringify({fields:[{name:"firstname",value:f.name.value},{name:"email",value:f.email.value},{name:"mobilephone",value:f.phone.value},'+
+  'body:JSON.stringify({fields:[{name:"firstname",value:f.name.value},{name:"email",value:f.email.value},{name:"mobilephone",value:f.phone.value},{name:"city",value:f.city.value||"Not specified"},'+
   '{name:"interest",value:"Landing Page — JasSells.ca — '+esc(headline).replace(/"/g,'')+' — City: "+f.city.value+" · Home type: "+f.homeType.value+" · Budget: "+f.budget.value}],context:{pageName:"JasSells.ca Landing Page"}})})'+
   '.then(function(r){if(!r.ok)throw 0;st.textContent="Registered — Jas will be in touch shortly.";f.reset();})'+
   '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});</scr'+'ipt></body></html>';
