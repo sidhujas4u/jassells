@@ -163,8 +163,8 @@ footer a{color:var(--gold)}
 .foot-brand{display:flex;gap:.9rem;align-items:flex-start}
 .foot-brand img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold);flex:none}
 .foot-brand .real-estate{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:.15rem 0 .4rem}
-.float-social{position:fixed;left:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;flex-direction:column;gap:.55rem;align-items:center}
-.float-social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25)}
+.float-social{position:fixed;right:1rem;bottom:calc(5.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;flex-direction:column;gap:.55rem;align-items:center}
+.float-wa{position:fixed;left:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60}.float-wa a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1faa55;box-shadow:0 8px 24px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25)}.float-wa svg{width:30px;height:30px;fill:#fff}.float-social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25)}
 .float-social a svg{width:24px;height:24px;fill:#fff}
 .float-social .wa-float{background:#1faa55;width:58px;height:58px}
 .float-social .wa-float svg{width:30px;height:30px}
@@ -198,7 +198,7 @@ footer a{color:var(--gold)}
 .lead-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:1px solid var(--obsidian);text-decoration:none;font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
 .lead-actions a:hover{background:var(--obsidian);color:var(--gold)}
 .manual-lead{border:1px solid var(--line);background:var(--cream);padding:1.2rem;margin-bottom:1.2rem}
-@media(max-width:860px){.gate-row,.lead-controls{grid-template-columns:1fr}.brand img{width:46px;height:46px}.float-social{left:.65rem}.float-social a{width:44px;height:44px}.float-social .wa-float{width:54px;height:54px}}
+@media(max-width:860px){.gate-row,.lead-controls{grid-template-columns:1fr}.brand img{width:46px;height:46px}.float-social{right:.65rem}.float-wa{left:.65rem}.float-social a{width:44px;height:44px}.float-social .wa-float{width:54px;height:54px}}
 
 
 .mls-sec{background:var(--obsidian);color:#eee7d2}
@@ -376,7 +376,7 @@ form .row{grid-template-columns:1fr}
 
 <div class="hero" id="top"><div class="wrap">
 <div>
-<p class="eyebrow">JasSells.ca · Broker, B.Tech (Mech), PGDBM · GTA &amp; Surrounding Areas, Ontario</p>
+<p class="eyebrow">Jas Sidhu · Broker, B.Tech (Mech), PGDBM · GTA &amp; Surrounding Areas, Ontario</p>
 <h1>Client is <em>King.</em><br>Your move, handled like royalty.</h1>
 <p class="lede">I'm Jas Sidhu, Broker, B.Tech (Mech), PGDBM, with Century 21 Green Realty Inc. Brokerage. Buying, selling or leasing — a home, a commercial property, or a business — or securing a pre-construction home across the GTA &amp; surrounding areas of Ontario — you get straight answers, sharp negotiation, and one point of contact who guides you through each step and coordinates with your mortgage professional, lawyer and accountant from first call to closing day.</p>
 <p class="cred">8+ years in residential &amp; commercial real estate<br>Multiple Century 21 top award winner · Strong negotiation skills</p>
@@ -478,7 +478,7 @@ form .row{grid-template-columns:1fr}
 <a href="#contact" data-topic="Sale of business">Sell or buy a business →</a>
 </div></article>
 </div>
-</div></div></section>
+</div><div style="margin-top:2rem;text-align:center"><a class="btn dark" href="#mls">Search Commercial Property →</a><p class="note">Opens MLS search — choose <strong>Commercial</strong> in the search section to see commercial listings.</p></div></div></section>
 
 
 <section class="eval-sec" id="evaluation"><div class="wrap">
@@ -632,7 +632,7 @@ form .row{grid-template-columns:1fr}
 
 <section class="precon" id="precon"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Pre-Construction</p><h2>New releases, before the lineup</h2>
-<p>Current projects I'm working across Ontario — browse, search and filter freely, and click any project when you want more info. Register once to unlock the full details, price list, floor plans, deposit structure and incentives, plus first access when the next release drops.</p></div>
+<p>Current projects I'm working across Ontario — browse, search and filter freely, and click any project when you want more info. Click any project image and register once for the full details, price list, floor plans, deposit structure and incentives, plus first access when the next release drops.</p></div>
 <div class="controls">
 <select id="fCity" aria-label="Filter by city"><option value="">All cities</option></select>
 <select id="fType" aria-label="Filter by home type"><option value="">All types</option></select>
@@ -985,11 +985,11 @@ form .row{grid-template-columns:1fr}
 <footer><div class="wrap">
 <div class="cols">
 <div class="foot-brand"><img src="assets/jas-sidhu-main.jpg" alt="Jas Sidhu"><div><b>Jas Sidhu</b><span class="real-estate">Jas Sidhu Real Estate</span><p>Broker, B.Tech (Mech), PGDBM<br>Century 21 Green Realty Inc. Brokerage<br>8+ years in residential &amp; commercial real estate · Multiple Century 21 top award winner<br>6980 Maritz Dr, Unit 8, Mississauga, ON L5W 1Z3</p><div class="foot-social" aria-label="Follow Jas Sidhu">
-<a href="https://www.facebook.com/sunny.sidhu.188" target="_blank" rel="noopener" aria-label="Jas Sidhu personal Facebook profile"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></span><span>Facebook — Jas Sidhu (personal profile)</span></a>
-<a href="https://www.instagram.com/sidhujassey/" target="_blank" rel="noopener" aria-label="Jas Sidhu on Instagram, sidhujassey"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.41.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.54.07-1.95.07-4.95s-.01-3.41-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></span><span>Instagram — @sidhujassey</span></a>
+<a href="https://www.facebook.com/sunny.sidhu.188" target="_blank" rel="noopener" aria-label="Jas Sidhu on Facebook"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></span><span>Facebook — Jas Sidhu</span></a>
+<a href="https://www.instagram.com/sidhujassey/" target="_blank" rel="noopener" aria-label="Jas Sidhu on Instagram, sidhujassey"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.41.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.54.07-1.95.07-4.95s-.01-3.41-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></span><span>Instagram — Jas Sidhu</span></a>
 <a href="https://www.linkedin.com/in/jas-sidhu-786157162?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="Jas Sidhu on LinkedIn"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span><span>LinkedIn — Jas Sidhu</span></a>
-<a href="https://www.tiktok.com/search/user?q=Jas%20Sidhu%20Real%20Estate" target="_blank" rel="noopener" aria-label="Jas Sidhu Real Estate on TikTok"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg></span><span>TikTok — Jas Sidhu Real Estate</span></a>
-<a href="https://x.com/JasseySidhu" target="_blank" rel="noopener" aria-label="Jassey Sidhu on X, @JasseySidhu"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.68l-8.04 9.19L24 23.9h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.1h7.59l5.24 6.93L18.9 2.1Zm-1.29 19.6h2.04L6.49 4.19H4.3l13.31 17.51Z"/></svg></span><span>X (Twitter) — @JasseySidhu</span></a>
+<a href="https://www.tiktok.com/search/user?q=Jas%20Sidhu%20Real%20Estate" target="_blank" rel="noopener" aria-label="Jas Sidhu Real Estate on TikTok"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg></span><span>TikTok — Jas Sidhu</span></a>
+<a href="https://x.com/JasseySidhu" target="_blank" rel="noopener" aria-label="Jassey Sidhu on X, @JasseySidhu"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.68l-8.04 9.19L24 23.9h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.1h7.59l5.24 6.93L18.9 2.1Zm-1.29 19.6h2.04L6.49 4.19H4.3l13.31 17.51Z"/></svg></span><span>X (Twitter) — Jas Sidhu</span></a>
 <a href="https://wa.me/14164755056" target="_blank" rel="noopener" aria-label="Jas Sidhu on WhatsApp"><span class="fs-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg></span><span>WhatsApp — 416-475-5056</span></a>
 </div></div></div>
 <div><p>Direct: <a href="tel:+14164755056">416-475-5056</a><br>Office: <a href="tel:+19055659565">905-565-9565</a><br><a href="mailto:jas.sidhu@century21.ca">jas.sidhu@century21.ca</a></p></div>
@@ -1002,20 +1002,20 @@ form .row{grid-template-columns:1fr}
 </div></footer>
 
 <div class="float-social" aria-label="Chat and follow Jas Sidhu">
-<a class="soc-x" href="https://x.com/JasseySidhu" target="_blank" rel="noopener" aria-label="Jassey Sidhu on X, @JasseySidhu" title="X (Twitter) — @JasseySidhu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.68l-8.04 9.19L24 23.9h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.1h7.59l5.24 6.93L18.9 2.1Zm-1.29 19.6h2.04L6.49 4.19H4.3l13.31 17.51Z"/></svg></a>
+<a class="soc-x" href="https://x.com/JasseySidhu" target="_blank" rel="noopener" aria-label="Jassey Sidhu on X, @JasseySidhu" title="X (Twitter) — Jas Sidhu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.1h3.68l-8.04 9.19L24 23.9h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.1h7.59l5.24 6.93L18.9 2.1Zm-1.29 19.6h2.04L6.49 4.19H4.3l13.31 17.51Z"/></svg></a>
 <a class="soc-li" href="https://www.linkedin.com/in/jas-sidhu-786157162?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="Jas Sidhu on LinkedIn" title="LinkedIn — Jas Sidhu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
-<a class="soc-tt" href="https://www.tiktok.com/search/user?q=Jas%20Sidhu%20Real%20Estate" target="_blank" rel="noopener" aria-label="Jas Sidhu Real Estate on TikTok" title="TikTok — Jas Sidhu Real Estate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg></a>
-<a class="soc-ig" href="https://www.instagram.com/sidhujassey/" target="_blank" rel="noopener" aria-label="Jas Sidhu on Instagram, sidhujassey" title="Instagram — @sidhujassey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.41.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.54.07-1.95.07-4.95s-.01-3.41-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></a>
-<a class="soc-fb" href="https://www.facebook.com/sunny.sidhu.188" target="_blank" rel="noopener" aria-label="Jas Sidhu personal Facebook profile" title="Facebook — Jas Sidhu (personal profile)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></a>
-<a class="wa-float" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20I%20found%20you%20on%20JasSells.ca" target="_blank" rel="noopener" aria-label="Chat with Jas Sidhu on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg></a>
+<a class="soc-tt" href="https://www.tiktok.com/search/user?q=Jas%20Sidhu%20Real%20Estate" target="_blank" rel="noopener" aria-label="Jas Sidhu Real Estate on TikTok" title="TikTok — Jas Sidhu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg></a>
+<a class="soc-ig" href="https://www.instagram.com/sidhujassey/" target="_blank" rel="noopener" aria-label="Jas Sidhu on Instagram, sidhujassey" title="Instagram — Jas Sidhu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.41.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.54.07-1.95.07-4.95s-.01-3.41-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg></a>
+<a class="soc-fb" href="https://www.facebook.com/sunny.sidhu.188" target="_blank" rel="noopener" aria-label="Jas Sidhu on Facebook" title="Facebook — Jas Sidhu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></a>
 </div>
+<div class="float-wa" aria-label="Chat with Jas Sidhu on WhatsApp"><a class="wa-float" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20I%20found%20you%20on%20JasSells.ca" target="_blank" rel="noopener" aria-label="Chat with Jas Sidhu on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg></a></div>
 
 <div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
 <div class="sheet">
 <button class="x" type="button" data-close aria-label="Close">×</button>
 <div id="gateFormWrap">
 <p class="eyebrow">VIP Access</p>
-<h3 id="gateTitle">Unlock full project details</h3>
+<h3 id="gateTitle">Full project details</h3>
 <p style="color:var(--mut);margin-bottom:1.1rem" id="gateSub">Register once for floor plans, deposit structure and incentives.</p>
 <form id="gateForm">
 <label for="gName">Name</label><input id="gName" required autocomplete="name">
@@ -1030,7 +1030,7 @@ form .row{grid-template-columns:1fr}
 <label for="gInterest">I'm interested in</label>
 <select id="gInterest"><option>Full price list &amp; floor plans</option><option>Deposit structure &amp; incentives</option><option>Booking an appointment</option><option>Assignment / resale units</option><option>Just browsing — keep me updated</option></select>
 <div class="turnstile-slot"></div>
-<button class="btn dark" type="submit" style="width:100%;justify-content:center">Unlock Project Details</button>
+<button class="btn dark" type="submit" style="width:100%;justify-content:center">Get Full Project Details</button>
 <div class="form-status" id="gateStatus" role="status"></div>
 <p class="note">Your details go to Jas Sidhu only — never sold. Unsubscribe anytime. See our <a href="#privacy" data-privacy>Privacy Policy</a>.</p>
 </form></div>
@@ -1252,12 +1252,12 @@ function renderSlide(){
   idx=((idx%filtered.length)+filtered.length)%filtered.length;
   var p=filtered[idx];
   var revealed = unlocked || p.hideName===false;
-  slide.innerHTML='<img class="bg" src="'+p.img+'" alt="'+esc(p.type)+' project in '+esc(p.city)+'"><div class="shade"></div>'+
+  slide.innerHTML='<img class="bg" style="cursor:pointer" onclick="openProject('+idx+')" src="'+p.img+'" alt="'+esc(p.type)+' project in '+esc(p.city)+'"><div class="shade"></div>'+
   '<div class="counter">'+(idx+1)+' / '+filtered.length+'</div>'+
-  '<div class="info"><span class="lock-badge">'+(revealed?'VIP Access':'Unlock Full Details')+'</span><p class="eyebrow" style="color:var(--gold)">'+esc(p.city)+' · '+esc(p.type)+(revealed&&p.builder?' · '+esc(p.builder):'')+'</p>'+
+  '<div class="info"><span class="lock-badge">'+(revealed?'VIP Access':'Click image for full details')+'</span><p class="eyebrow" style="color:var(--gold)">'+esc(p.city)+' · '+esc(p.type)+(revealed&&p.builder?' · '+esc(p.builder):'')+'</p>'+
   '<h3>'+esc(revealed?p.name:(p.type+' in '+p.city))+'</h3><div class="p-price">'+esc(p.price)+'</div>'+
-  (revealed?'<p>'+esc((p.highlights||[]).slice(0,3).join(' · '))+'</p>':'<p>Register once to unlock the project name, builder, floor plans, deposit structure and incentives.</p>')+
-  '<button class="btn" type="button" onclick="openProject('+idx+')">'+(revealed?'Get Price List &amp; Floor Plans':'Unlock Full Details')+'</button></div>'+
+  (revealed?'<p>'+esc((p.highlights||[]).slice(0,3).join(' · '))+'</p>':'<p>Click the image and register once for the project name, builder, floor plans, deposit structure and incentives.</p>')+
+  '</div>'+
   '<div class="arrows"><button type="button" aria-label="Previous project" onclick="move(-1)">‹</button><button type="button" aria-label="Next project" onclick="move(1)">›</button></div>';
 }
 function renderGrid(){
@@ -1265,7 +1265,7 @@ function renderGrid(){
     var revealed = unlocked || p.hideName===false;
     return '<button class="card" type="button" onclick="openProject('+i+')"><img src="'+p.img+'" alt="'+esc(p.type)+' project in '+esc(p.city)+'" loading="lazy"><span class="cb">'+
     '<span class="meta">'+esc(p.city)+' · '+esc(p.type)+'</span><h3>'+esc(revealed?p.name:(p.type+' in '+p.city))+'</h3>'+
-    '<span class="p-price">'+esc(p.price)+'</span><br><span class="lock-badge">'+(revealed?'View Details':'Unlock Full Details')+'</span></span></button>';
+    '<span class="p-price">'+esc(p.price)+'</span><br><span class="lock-badge">'+(revealed?'View Details':'Click image for full details')+'</span></span></button>';
   }).join('')||'<p>No projects match those filters.</p>';
 }
 function move(d){idx+=d;renderSlide()}
@@ -1301,7 +1301,7 @@ function openProject(i){
   document.getElementById('gateFormWrap').style.display='block';
   document.getElementById('gateDone').style.display='none';
   var revealed = pending.hideName===false;
-  document.getElementById('gateTitle').textContent=revealed?('Unlock '+pending.name):'Unlock full project details';
+  document.getElementById('gateTitle').textContent=revealed?('Unlock '+pending.name):'Full project details';
   document.getElementById('gateSub').textContent=(revealed?pending.name+' ('+pending.city+')':(pending.type+' in '+pending.city))+' — '+pending.price+'. Register once for the full details, floor plans, deposit structure and incentives. Tell us your city, home type and budget and Jas will match you to the right release.';
   var gc=document.getElementById('gCity'), gt=document.getElementById('gHomeType');
   if(gc && [].some.call(gc.options,function(o){return o.value===pending.city})) gc.value=pending.city;
@@ -1333,7 +1333,7 @@ document.getElementById('gateForm').addEventListener('submit',function(e){
   var v=function(id){return document.getElementById(id).value.trim()};
   var err=window.validateLead({name:v('gName'),phone:v('gPhone'),email:v('gEmail')},e.target);
   if(err){window.setStatus('gateStatus','err',esc(err));return}
-  btn.disabled=true;btn.textContent='Unlocking…';
+  btn.disabled=true;btn.textContent='Sending…';
   var prefs='City: '+v('gCity')+' · Home type: '+v('gHomeType')+' · Budget: '+v('gBudget');
   var interest='Pre-Construction — JasSells.ca — '+(pending?pending.name+' ('+pending.city+', '+pending.price+')':'Project')+' — '+prefs+' — '+v('gInterest');
   window.sendLead({source:'Pre-Construction Lead Gate',name:v('gName'),phone:v('gPhone'),email:v('gEmail'),city:v('gCity'),homeType:v('gHomeType'),budget:v('gBudget'),interest:interest,details:interest})
