@@ -5,3 +5,8 @@ main = "worker.js"
 [assets]
 directory = "."
 binding = "ASSETS"
+
+# Anonymous lead-form funnel counters (2026-12-30). No id: wrangler
+# auto-provisions the KV namespace on deploy (Workers Builds).
+[[kv_namespaces]]
+binding = "FUNNEL_KV"
