@@ -433,7 +433,7 @@ iframe[title*="chat" i],iframe[src*="tawk.to"]{max-width:calc(100vw - 12px)!impo
  .controls{max-width:100%}.controls select{flex:1 1 140px}
 }
 </style>
-</head>
+<style id="jas-cta-v20270102">.jas-wa-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.1rem;border-radius:999px;background:#25D366;color:#fff!important;font-weight:700;text-decoration:none}@media(max-width:720px){#gateForm button[type="submit"],#contactForm button[type="submit"],#evalForm button[type="submit"],#mlsLeadForm button[type="submit"]{position:sticky;bottom:0;z-index:5;min-height:54px;width:100%}}</style></head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="assets/jas-sidhu-main.jpg" alt="Jas Sidhu"><span class="brand-text"><b>JAS <span>SIDHU</span></b><small class="brand-sub">Jas Sidhu Real Estate</small><small>Broker, B.Tech (Mech), PGDBM · Century 21 Green Realty Inc.</small></span></a>
@@ -595,7 +595,7 @@ iframe[title*="chat" i],iframe[src*="tawk.to"]{max-width:calc(100vw - 12px)!impo
 <select id="eTimeline"><option>Just curious about my value</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Buying first, then selling</option></select>
 <button class="btn dark" type="submit" id="evalSubmit">Send My Free Evaluation</button>
 <button class="back" type="button" id="evalBack">← Back to my address</button>
-<p class="note">By submitting, you agree Jas Sidhu may contact you about your evaluation by phone, WhatsApp or email. Your information is never sold.</p>
+<p class="note">Free — Jas usually replies within the hour, 9am–9pm. No spam, never sold.</p><p class="note">By submitting, you agree Jas Sidhu may contact you about your evaluation by phone, WhatsApp or email. Your information is never sold.</p>
 </div>
 <div class="form-status" id="evalStatus" role="status"></div>
 </form>
@@ -1158,7 +1158,7 @@ iframe[title*="chat" i],iframe[src*="tawk.to"]{max-width:calc(100vw - 12px)!impo
 <div class="turnstile-slot"></div>
 <button class="btn dark" type="submit" style="width:100%;justify-content:center">Get Full Project Details</button>
 <div class="form-status" id="gateStatus" role="status"></div>
-<p class="note">Your details go to Jas Sidhu only — never sold. Unsubscribe anytime. See our <a href="#privacy" data-privacy>Privacy Policy</a>.</p>
+<p class="note">Free — Jas usually replies within the hour, 9am–9pm. Your details go to Jas Sidhu only — never sold. Unsubscribe anytime. See our <a href="#privacy" data-privacy>Privacy Policy</a>.</p><p style="text-align:center;margin:.8rem 0 0"><a id="gateWaCta" class="jas-wa-cta" target="_blank" rel="noopener" href="https://wa.me/14164755056?text=Hi%20Jas%2C%20please%20send%20me%20the%20price%20list%20and%20floor%20plans%20for%20the%20project%20I%20was%20viewing%20on%20JasSells.ca.">Prefer WhatsApp? Tap to get this price list</a></p>
 </form></div>
 <div id="gateDone" style="display:none"></div>
 </div></div>
@@ -1436,7 +1436,7 @@ function openProject(i){
     var typeMap={'Semi-Detached':'Semi-detached','Townhouse':'Townhouse','Detached':'Detached','Condo':'Condo','Commercial':'Commercial'};
     gt.value=typeMap[pending.type]||'';
   }
-  var gs=document.getElementById('gateStatus'); if(gs){gs.className='form-status';gs.innerHTML='';}
+  var gw=document.getElementById('gateWaCta'); if(gw) gw.href='https://wa.me/14164755056?text='+encodeURIComponent('Hi Jas, please send me the price list and floor plans for the '+pending.type+' in '+pending.city+' ('+pending.price+') I was viewing on JasSells.ca.'); var gs=document.getElementById('gateStatus'); if(gs){gs.className='form-status';gs.innerHTML='';}
   window.armAntiSpam(document.getElementById('gateForm'));
   var gf=document.getElementById('gateForm'); if(gf) gf.dataset.t0=String(Date.now());
   gate.classList.add('open');document.body.style.overflow='hidden';var sh=gate.querySelector('.sheet');if(sh)sh.scrollTop=0;gate.scrollTop=0;
@@ -2667,6 +2667,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var slug = new URL(a.href, location.href).searchParams.get("id");
       if (slug) window.sessionStorage.setItem("jas_funnel_slug", slug);
     } catch (err) {}
+  }, true);
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(".jas-wa-cta") : null;
+    if (!a) return;
+    var f = a.closest ? a.closest("form") : null;
+    send("whatsapp_click", f ? ctxOf(f) : { form: "gate" });
   }, true);
   // submitted: only when HubSpot accepts (fetch to submissions API returns OK)
   var origFetch = window.fetch;
