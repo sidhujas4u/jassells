@@ -2178,32 +2178,7 @@ function downloadLp(i){
   'body:JSON.stringify({fields:[{name:"firstname",value:f.name.value},{name:"email",value:f.email.value},{name:"mobilephone",value:f.phone.value},{name:"city",value:f.city.value||"Not specified"},'+
   '{name:"interest",value:"Landing Page — JasSells.ca — '+esc(headline).replace(/"/g,'')+' — City: "+f.city.value+" · Home type: "+f.homeType.value+" · Budget: "+f.budget.value}],context:{pageName:"JasSells.ca Landing Page"}})})'+
   '.then(function(r){if(!r.ok)throw 0;st.textContent="Registered — Jas will be in touch shortly.";f.reset();})'+
-  '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});'+'</scr'+'ipt>'+
-'
-<script>
-/* jas-quick-links-v20270101: footer Quick Links with live counts from
-   PROJECTS — same data as the city/type filter dropdowns, so adding or
-   removing a project updates Quick Links and dropdown counts together. */
-(function(){
-  var cityCounts={},typeCounts={};
-  PROJECTS.forEach(function(p){cityCounts[p.city]=(cityCounts[p.city]||0)+1;typeCounts[p.type]=(typeCounts[p.type]||0)+1;});
-  var cities=Object.keys(cityCounts).filter(function(c){return cityCounts[c]>=2||c==="Barrie";})
-    .sort(function(a,b){return cityCounts[b]-cityCounts[a]||a.localeCompare(b);});
-  var types=Object.keys(typeCounts).sort(function(a,b){return typeCounts[b]-typeCounts[a];});
-  document.getElementById('quickLinksHeading').textContent='Quick Links — Projects by City ('+PROJECTS.length+')';
-  var links=['<a href="#precon" data-ql-city="" data-ql-type="">All projects ('+PROJECTS.length+')</a>'];
-  cities.forEach(function(c){links.push('<a href="#precon" data-ql-city="'+esc(c)+'">Preconstruction in '+esc(c)+' ('+cityCounts[c]+')</a>');});
-  types.forEach(function(t){links.push('<a href="#precon" data-ql-type="'+esc(t)+'">'+esc(t)+' projects ('+typeCounts[t]+')</a>');});
-  var box=document.getElementById('quickLinks'); box.innerHTML=links.join('');
-  box.addEventListener('click',function(e){
-    var a=e.target.closest('a[data-ql-city],a[data-ql-type]'); if(!a)return;
-    document.getElementById('fCity').value=a.getAttribute('data-ql-city')||'';
-    document.getElementById('fType').value=a.getAttribute('data-ql-type')||'';
-    applyFilters();
-  });
-})();
-</script>
-</body></html>';
+  '.catch(function(){st.textContent="Could not send — WhatsApp Jas at 416-475-5056.";});});'+'</scr'+'ipt></body></html>';
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   a.download='landing-'+headline.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'.html';
@@ -2452,6 +2427,30 @@ $('backupImport').addEventListener('change',function(e){
 rebuildFilters();renderPropList();renderLpList();renderCRM();stats();
 })();
 </script>
+<script>
+/* jas-quick-links-v20270101: footer Quick Links with live counts from
+   PROJECTS — same data as the city/type filter dropdowns, so adding or
+   removing a project updates Quick Links and dropdown counts together. */
+(function(){
+  var cityCounts={},typeCounts={};
+  PROJECTS.forEach(function(p){cityCounts[p.city]=(cityCounts[p.city]||0)+1;typeCounts[p.type]=(typeCounts[p.type]||0)+1;});
+  var cities=Object.keys(cityCounts).filter(function(c){return cityCounts[c]>=2||c==="Barrie";})
+    .sort(function(a,b){return cityCounts[b]-cityCounts[a]||a.localeCompare(b);});
+  var types=Object.keys(typeCounts).sort(function(a,b){return typeCounts[b]-typeCounts[a];});
+  document.getElementById('quickLinksHeading').textContent='Quick Links — Projects by City ('+PROJECTS.length+')';
+  var links=['<a href="#precon" data-ql-city="" data-ql-type="">All projects ('+PROJECTS.length+')</a>'];
+  cities.forEach(function(c){links.push('<a href="#precon" data-ql-city="'+esc(c)+'">Preconstruction in '+esc(c)+' ('+cityCounts[c]+')</a>');});
+  types.forEach(function(t){links.push('<a href="#precon" data-ql-type="'+esc(t)+'">'+esc(t)+' projects ('+typeCounts[t]+')</a>');});
+  var box=document.getElementById('quickLinks'); box.innerHTML=links.join('');
+  box.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-ql-city],a[data-ql-type]'); if(!a)return;
+    document.getElementById('fCity').value=a.getAttribute('data-ql-city')||'';
+    document.getElementById('fType').value=a.getAttribute('data-ql-type')||'';
+    applyFilters();
+  });
+})();
+</script>
+
 <script>
 (function(){
  var want=document.getElementById('mlWant'), form=document.getElementById('mlsLeadForm');
