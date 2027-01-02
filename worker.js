@@ -84,7 +84,7 @@ async function handleFunnel(req, env, u) {
   let body = {};
   try { body = JSON.parse(await req.text()); } catch (e) { return Response.json({ error: "bad json" }, { status: 400, headers: cors }); }
   const event = String(body.event || "");
-  if (["view", "started", "submitted"].indexOf(event) === -1)
+  if (["view", "started", "submitted", "whatsapp_click"].indexOf(event) === -1)
     return Response.json({ error: "bad event" }, { status: 400, headers: cors });
   const key = ["c", funnelDateToronto(), site, event,
     funnelClean(body.form, 40), funnelClean(body.page, 80), funnelClean(body.project, 80)].join("|");
